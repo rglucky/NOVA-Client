@@ -15,9 +15,10 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
+      - name: Checkout Amethyst source
         uses: actions/checkout@v4
         with:
+          ref: v3_openjdk
           submodules: recursive
 
       - name: Set up Java
@@ -35,8 +36,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: NOVA-Client-APK
+          name: NOVA-Client-Android-APK
           path: app_pojavlauncher/build/outputs/apk/debug/*.apk
           if-no-files-found: error
           retention-days: 7
-          
